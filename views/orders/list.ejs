@@ -1,0 +1,20 @@
+<h1>Ordini</h1>
+
+<% if (orders.length === 0) { %>
+  <p>Non ci sono ordini. <a href="/orders/new">Crea il primo</a>.</p>
+<% } else { %>
+  <table>
+    <thead>
+      <tr><th>Nome</th><th>Prezzo</th><th>Stato</th></tr>
+    </thead>
+    <tbody>
+      <% for (const order of orders) { %>
+        <tr>
+          <td><a href="/orders/<%= order.id %>"><%= order.name %></a></td>
+          <td><%= formatPrice(order.price) %></td>
+          <td><span class="badge <%= order.status === 'Ready' ? 'ready' : '' %>"><%= order.status === 'Ready' ? 'Pronto' : 'In attesa' %></span></td>
+        </tr>
+      <% } %>
+    </tbody>
+  </table>
+<% } %>

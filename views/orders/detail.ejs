@@ -1,0 +1,14 @@
+<h1><%= order.name %></h1>
+
+<dl>
+  <dt>Identificativo</dt>
+  <dd><%= order.id %></dd>
+  <dt>Prezzo</dt>
+  <dd><%= formatPrice(order.price) %></dd>
+  <dt>Email</dt>
+  <dd><%= order.email ?? 'non indicata' %></dd>
+  <dt>Stato</dt>
+  <dd><span class="badge <%= order.status === 'Ready' ? 'ready' : '' %>"><%= order.status === 'Ready' ? 'Pronto' : 'In attesa' %></span></dd>
+</dl>
+
+<a href="/orders">&larr; Torna all'elenco</a>
