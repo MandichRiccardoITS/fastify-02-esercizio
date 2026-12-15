@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><%= title %> · Ordini</title>
+  <style>
+    body { font-family: system-ui, sans-serif; margin: 0; color: #1f2933; background: #f5f7fa; }
+    header { background: #243b53; padding: 1rem 2rem; display: flex; gap: 1.5rem; }
+    header a { color: #fff; text-decoration: none; font-weight: 600; }
+    main { max-width: 48rem; margin: 2rem auto; padding: 0 1rem; }
+    table { width: 100%; border-collapse: collapse; background: #fff; }
+    th, td { text-align: left; padding: .6rem .8rem; border-bottom: 1px solid #d9e2ec; }
+    .badge { padding: .1rem .5rem; border-radius: 1rem; font-size: .85rem; background: #fce588; }
+    .badge.ready { background: #a7e3b6; }
+    label { display: block; margin-top: 1rem; font-weight: 600; }
+    input { width: 100%; padding: .5rem; box-sizing: border-box; }
+    .error { color: #b42318; margin: .25rem 0 0; }
+    .alert { background: #fde8e8; color: #b42318; padding: .75rem 1rem; }
+    button, .button { margin-top: 1.25rem; padding: .6rem 1.2rem; background: #243b53; color: #fff; border: 0; text-decoration: none; cursor: pointer; display: inline-block; }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="/orders">Ordini</a>
+    <a href="/orders/new">Nuovo ordine</a>
+  </header>
+  <main>
+    <%- body %>
+  </main>
+</body>
+</html>

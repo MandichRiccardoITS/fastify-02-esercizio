@@ -1,0 +1,21 @@
+<h1>Nuovo ordine</h1>
+
+<% if (errors.form) { %>
+  <p class="alert"><%= errors.form %></p>
+<% } %>
+
+<form method="post" action="/orders" novalidate>
+  <label for="name">Nome</label>
+  <input id="name" name="name" type="text" value="<%= values.name %>" maxlength="100" required>
+  <% if (errors.name) { %><p class="error"><%= errors.name %></p><% } %>
+
+  <label for="price">Prezzo (€)</label>
+  <input id="price" name="price" type="text" inputmode="decimal" value="<%= values.price %>" required>
+  <% if (errors.price) { %><p class="error"><%= errors.price %></p><% } %>
+
+  <label for="email">Email (facoltativa)</label>
+  <input id="email" name="email" type="email" value="<%= values.email %>">
+  <% if (errors.email) { %><p class="error"><%= errors.email %></p><% } %>
+
+  <button type="submit">Crea ordine</button>
+</form>
